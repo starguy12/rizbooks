@@ -1,7 +1,9 @@
-<!DOCTYPE html><html lang="en"><head>
+<!-- Technology: HTML5 Document Structure --><!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GuguBooks — Bookkeeping &amp; Tax</title>
+  <title>GuguBooks — Schedule &amp; Cleanup</title>
+
+  <!-- Technology: Tailwind CSS (loaded via CDN + shared tailwind.config.js design tokens) -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="8d3ba5b2c4c0f352===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -138,10 +140,14 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
+
+  <!-- Technology: Google Fonts & Material Symbols Icon Font -->
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Technology: CSS (Custom inline rules for icon glyph alignment and [hidden] state) -->
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
@@ -160,243 +166,245 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Top Navigation -->
+    <!-- Technology: HTML5 Semantic Header + Responsive Tailwind CSS Navigation -->
     <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
-        <a href="#top" class="inline-flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../rizbooks-cpa-clean/RizBooksClean.html" class="inline-flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
           <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance</span>
           <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">GuguBooks</span>
         </a>
 
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
-          <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
-          <a href="#services" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Services</a>
-          <a href="#consultation" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Consultation</a>
+          <a href="../rizbooks-cpa-clean/RizBooksClean.html#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+          <a href="../rizbooks-cpa-clean/RizBooksClean.html#services" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Services</a>
+          <a href="#intake" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Consultation</a>
         </nav>
 
         <div class="flex items-center gap-gutter-sm">
-          <!-- COMPONENT: button-primary -->
-          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-open-schedule class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg">Schedule Now</span>
-          </button>
+          <a href="../rizbooks-cpa-clean/RizBooksClean.html" class="inline-flex items-center gap-1.5 px-3.5 md:px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back to Home</span>
+          </a>
         </div>
       </div>
     </header>
 
-    <main id="top" class="flex-1">
-      <!-- Clean Hero -->
-      <section class="max-w-7xl mx-auto px-page-margin py-section">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+    <main id="intake" class="flex-1">
+      <!-- Technology: HTML5 + Tailwind CSS (Responsive layout for mobile 390px and desktop 1280px) -->
+      <section class="max-w-5xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+        <div class="flex flex-col gap-gutter-xl">
+
+          <!-- Page Header & Mode Switcher -->
+          <div class="flex flex-col gap-gutter-md">
             <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">
-              Outsourced Bookkeeping &amp; Tax
+              Client Intake
             </span>
-
-            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
-              Your outsourced bookkeeping &amp; tax team.
+            <h1 class="font-display text-display-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              How can GuguBooks help your business?
             </h1>
-
             <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
-              We give small business owners the clear financial numbers they need to grow—combining accurate monthly bookkeeping, payroll, and year-round tax planning on modern cloud tools.
+              Book a free 15-minute consultation with our controllers, or request a file repair, cleanup, and custom reporting review.
             </p>
 
-            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-              <!-- COMPONENT: button-with-icon -->
-              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" data-open-schedule class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <!-- Mode Tabs -->
+            <div role="tablist" aria-label="Intake type" class="inline-flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <button id="tab-schedule" role="tab" aria-selected="true" aria-controls="panel-schedule" type="button" class="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
-                <span data-design-text-token="label-lg">Free 15-Min Consultation</span>
+                <span data-design-text-token="label-lg">Schedule Consultation</span>
               </button>
 
-              <!-- COMPONENT: button-secondary -->
-              <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
-                <span data-design-text-token="label-lg">View Services</span>
-              </a>
+              <button id="tab-cleanup" role="tab" aria-selected="false" aria-controls="panel-cleanup" type="button" class="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">build</span>
+                <span data-design-text-token="label-lg">Request Cleanup</span>
+              </button>
             </div>
           </div>
 
-          <div class="lg:col-span-5">
-            <div class="aspect-[4/3] rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAsAaUXMoIqc_LS9TMyfasNMgMdAFbr6doVEzCUhj5VphqvY8b29TIhaiP14bEzk_jCPRrLyBfNp-cAFiiVR5KjF9RYQsS_mW3OyyEKNkc0orJVClo0v_ev3pMKNctHgvDMDQ-VXKYNB2sb03BGYrRvsTzLt8rx7i4DTN4WNzFJswbjH0OArAEp2D4LQ6i1Gff5o1XNG5cfg4BxgyUhDJtwHboN5KfipjxwlEj9b63tr1KF0-sq92N1en7Yxs" alt="Clean sunlit accounting workspace with laptop and ledger notebook" class="w-full h-full object-cover" data-stitch-original-src="1da22b4dbf2704f7===../../images/hero_rizbooks_desk.jpg">
-            </div>
-          </div>
-        </div>
-      </section>
+          <!-- Two-Column Intake Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
-      <!-- About / Cloud-First Section -->
-      <section id="about" class="border-y border-light-outline-variant bg-light-surface-container-lowest">
-        <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">
-              How We Work
-            </span>
-            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
-              Fast, accurate books built on cloud technology.
-            </h2>
-          </div>
+            <!-- Left Column: Active Form -->
+            <div class="lg:col-span-7 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl">
 
-          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
-            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
-              We partner with small businesses nationwide using QuickBooks Online and integrated cloud workflows, keeping every transaction reconciled and every financial report ready when you need it.
-            </p>
-            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
-              With proven monthly processes that save time and reduce errors, you can stay focused on running your business while knowing your books are clean and your tax liability is minimized.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Services Section -->
-      <section id="services" class="max-w-7xl mx-auto px-page-margin py-section">
-        <div class="flex flex-col gap-gutter-lg">
-          <div class="flex flex-col gap-1">
-            <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">Services &amp; Leadership</span>
-            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">What we handle for you</h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
-            <!-- Ms. F.A. -->
-            <!-- COMPONENT: card-action -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-start justify-between gap-gutter-md">
-                  <div class="flex flex-col gap-1">
-                    <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">Chartered Professional Accountant</span>
-                    <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
-                      Ms. F.A.
-                    </h3>
-                    <p class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">
-                      Entity Controller
-                    </p>
-                  </div>
-                  <div class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low text-light-primary shrink-0">
-                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">analytics</span>
+              <!-- Panel 1: Schedule Consultation -->
+              <form id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" class="flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">1. Preferred specialist</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="specialist" value="Ms. F.A. (Entity Controller, CPA)" checked class="peer sr-only">
+                      <div class="rounded-md border border-light-outline-variant p-gutter-md peer-checked:border-light-primary peer-checked:bg-light-surface-container-low transition-colors duration-state-change">
+                        <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Ms. F.A.</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">CPA · Entity Controller</p>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="specialist" value="Mr. I.A (Finance Controller, CMA · CPA)" class="peer sr-only">
+                      <div class="rounded-md border border-light-outline-variant p-gutter-md peer-checked:border-light-primary peer-checked:bg-light-surface-container-low transition-colors duration-state-change">
+                        <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Mr. I.A</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">CMA · CPA · 25+ yrs</p>
+                      </div>
+                    </label>
                   </div>
                 </div>
 
-                <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
-                  <li class="flex items-start gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
-                    <span data-design-text-token="body-md">Hyperion Reporting</span>
-                  </li>
-                  <li class="flex items-start gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
-                    <span data-design-text-token="body-md">Forecasting / Budgeting / Planning</span>
-                  </li>
-                  <li class="flex items-start gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
-                    <span data-design-text-token="body-md">Financing / Investments</span>
-                  </li>
-                  <li class="flex items-start gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
-                    <span data-design-text-token="body-md">Tax Provision / Reconciliation</span>
-                  </li>
-                </ul>
-              </div>
-
-              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
-                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">CPA · Entity Controller</span>
-                <button type="button" data-open-schedule class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
-                  <span data-design-text-token="label-lg">Book Consultation</span>
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-                </button>
-              </footer>
-            </article>
-
-            <!-- Mr. I.A -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-start justify-between gap-gutter-md">
-                  <div class="flex flex-col gap-1">
-                    <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">CMA · CPA</span>
-                    <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
-                      Mr. I.A
-                    </h3>
-                    <p class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">
-                      Finance Controller · Certified Management &amp; Public Accountant
-                    </p>
-                  </div>
-                  <div class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low text-light-primary shrink-0">
-                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">2. Pick a day &amp; time (15-min phone call)</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                    <button type="button" data-slot="Tue, Dec 30 · 10:00 AM" aria-pressed="true" class="slot-btn px-3 py-2 rounded-md bg-light-primary text-light-on-primary font-mono text-mono-sm text-center transition-colors duration-state-change">
+                      <span data-design-text-token="mono-sm">Tue 10:00 AM</span>
+                    </button>
+                    <button type="button" data-slot="Wed, Dec 31 · 1:30 PM" aria-pressed="false" class="slot-btn px-3 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm text-center hover:border-light-primary transition-colors duration-state-change">
+                      <span data-design-text-token="mono-sm">Wed 1:30 PM</span>
+                    </button>
+                    <button type="button" data-slot="Thu, Jan 1 · 11:00 AM" aria-pressed="false" class="slot-btn px-3 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm text-center hover:border-light-primary transition-colors duration-state-change">
+                      <span data-design-text-token="mono-sm">Thu 11:00 AM</span>
+                    </button>
                   </div>
                 </div>
 
-                <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
-                  <li class="flex items-start gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
-                    <span data-design-text-token="body-md">Bilingual accountant with over 25 years of work experience across multi-industries</span>
-                  </li>
-                  <li class="flex items-start gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
-                    <span data-design-text-token="body-md">Complete accounting cycle: financial statements, personal &amp; corporate taxes, payroll services, and government remittances (GST, PST, DAS)</span>
-                  </li>
-                  <li class="flex items-start gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
-                    <span data-design-text-token="body-md">Knowledge of Canadian and US GAAP</span>
-                  </li>
-                  <li class="flex items-start gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
-                    <span data-design-text-token="body-md">Accounts Payables &amp; Receivables and Reconciled General Ledger accounts</span>
-                  </li>
-                  <li class="flex items-start gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
-                    <span data-design-text-token="body-md">Month-end procedures including journal entries and inter-company GL reconciliation</span>
-                  </li>
-                  <li class="flex items-start gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
-                    <span data-design-text-token="body-md">Preparation of year-end Audit File</span>
-                  </li>
-                </ul>
-              </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <label for="sched-name" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Your name</label>
+                    <input id="sched-name" type="text" required placeholder="Alex Rivera" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="sched-email" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Work email</label>
+                    <input id="sched-email" type="email" required placeholder="alex@company.com" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </div>
+                </div>
 
-              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
-                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">25+ yrs · Bilingual · CA &amp; US GAAP</span>
-                <button type="button" data-open-schedule class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
-                  <span data-design-text-token="label-lg">Book Consultation</span>
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                <div class="flex flex-col gap-1">
+                  <label for="sched-notes" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">What would you like to cover? (optional)</label>
+                  <textarea id="sched-notes" rows="3" placeholder="Monthly bookkeeping, year-end audit file, or tax planning..." class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"></textarea>
+                </div>
+
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Confirm 15-Min Consultation</span>
                 </button>
-              </footer>
-            </article>
-          </div>
+              </form>
 
-          <!-- Additional Services Strip -->
-          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
-            <div class="flex items-start gap-gutter-md">
-              <div class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">build</span>
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">Additional Services</span>
-                <p class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">
-                  We also do file repair, cleanup, fixed asset and inventory tracking, year-end adjustments, and custom reporting.
+              <!-- Panel 2: Request Cleanup -->
+              <form id="panel-cleanup" hidden role="tabpanel" aria-labelledby="tab-cleanup" class="flex flex-col gap-gutter-lg">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <label for="cleanup-software" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Accounting software</label>
+                    <select id="cleanup-software" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                      <option>QuickBooks Online</option>
+                      <option>QuickBooks Desktop</option>
+                      <option>Xero</option>
+                      <option>Sage / Excel / Other</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="cleanup-backlog" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Period needing cleanup</label>
+                    <select id="cleanup-backlog" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                      <option>Current fiscal year</option>
+                      <option>1–2 years</option>
+                      <option>2+ years</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Services needed</span>
+                  <div class="flex flex-wrap gap-gutter-sm">
+                    <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">
+                      <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                      <span data-design-text-token="label-sm">File repair &amp; cleanup</span>
+                    </label>
+                    <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">
+                      <input type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                      <span data-design-text-token="label-sm">Fixed asset &amp; inventory tracking</span>
+                    </label>
+                    <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">
+                      <input type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                      <span data-design-text-token="label-sm">Year-end adjustments</span>
+                    </label>
+                    <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">
+                      <input type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                      <span data-design-text-token="label-sm">Custom reporting</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <label for="cleanup-name" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Your name</label>
+                    <input id="cleanup-name" type="text" required placeholder="Alex Rivera" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="cleanup-email" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Work email</label>
+                    <input id="cleanup-email" type="email" required placeholder="alex@company.com" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </div>
+                </div>
+
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Request Cleanup Review</span>
+                </button>
+              </form>
+
+              <!-- Confirmation State -->
+              <div id="intake-success" hidden class="flex flex-col gap-gutter-md py-gutter-md">
+                <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-primary">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">check_circle</span>
+                </div>
+                <h2 id="success-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  Consultation confirmed
+                </h2>
+                <p id="success-body" class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                  We’ve sent a calendar invite and confirmation details to your email.
                 </p>
+                <div class="pt-gutter-sm">
+                  <button id="reset-intake-btn" type="button" class="inline-flex items-center px-4 py-2 rounded-md bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Submit another request</span>
+                  </button>
+                </div>
               </div>
             </div>
-            <button type="button" data-open-schedule class="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
-              <span data-design-text-token="label-lg">Request Cleanup</span>
-            </button>
-          </div>
-        </div>
-      </section>
 
-      <!-- Consultation Callout Band -->
-      <section id="consultation" class="max-w-7xl mx-auto px-page-margin pb-section">
-        <div class="rounded-lg bg-light-primary text-light-on-primary p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
-          <div class="flex flex-col gap-gutter-xs max-w-2xl">
-            <span class="font-label text-label-sm text-light-on-primary-container uppercase tracking-wider" data-design-text-token="label-sm">
-              Schedule a Free 15-Minute Phone Consultation
-            </span>
-            <h2 class="font-headline text-headline-md text-light-on-primary text-balance" data-design-text-token="headline-md">
-              Let’s talk about keeping your books accurate and your taxes minimized.
-            </h2>
-            <p class="font-body text-body-md text-light-on-primary-container text-pretty" data-design-text-token="body-md">
-              Select a day and time that works for you to get scheduled directly on our calendar.
-            </p>
-          </div>
+            <!-- Right Column: Summary & Process -->
+            <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">Summary</span>
+                <h2 id="summary-heading" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                  Free 15-Minute Consultation
+                </h2>
+                <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Specialist</span>
+                    <span id="summary-specialist" class="font-mono text-mono-sm text-light-on-surface text-right" data-design-text-token="mono-sm">Ms. F.A. (CPA)</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Selected slot</span>
+                    <span id="summary-slot" class="font-mono text-mono-sm text-light-on-surface text-right" data-design-text-token="mono-sm">Tue, Dec 30 · 10:00 AM</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cost</span>
+                    <span class="font-mono text-mono-sm text-light-primary text-right" data-design-text-token="mono-sm">Free · No obligation</span>
+                  </div>
+                </div>
+              </div>
 
-          <div class="shrink-0">
-            <button type="button" data-open-schedule class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-colors duration-state-change">
-              <span data-design-text-token="label-lg">Schedule Now</span>
-            </button>
+              <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">What happens next</h3>
+                <ol class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-light-primary mt-0.5" data-design-text-token="mono-sm">1.</span>
+                    <span data-design-text-token="body-md">We review your current accounting file, entity structure, and reporting goals.</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-light-primary mt-0.5" data-design-text-token="mono-sm">2.</span>
+                    <span data-design-text-token="body-md">You receive a clear scope and transparent monthly or cleanup estimate.</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-light-primary mt-0.5" data-design-text-token="mono-sm">3.</span>
+                    <span data-design-text-token="body-md">Once approved, our controllers handle onboarding and reconciliations.</span>
+                  </li>
+                </ol>
+              </div>
+            </aside>
+
           </div>
         </div>
       </section>
@@ -404,87 +412,122 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Minimal Footer -->
     <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
-      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
         <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
           GuguBooks · Outsourced Bookkeeping &amp; Tax
         </p>
-        <div class="flex items-center gap-gutter-lg">
-          <a href="#about" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-sm">About</a>
-          <a href="#services" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-sm">Services</a>
-          <a href="#consultation" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-sm">Contact Us</a>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-lg">
+          <a href="../rizbooks-cpa-clean/RizBooksClean.html#about" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-sm">About</a>
+          <a href="../rizbooks-cpa-clean/RizBooksClean.html#services" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-sm">Services</a>
+          <a href="#intake" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-sm">Contact Us</a>
           <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">© 2026 GuguBooks</span>
         </div>
       </div>
     </footer>
   </div>
 
-  <!-- Consultation Scheduling Modal -->
-  <div id="schedule-modal" hidden role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
-    <div class="w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
-      <div class="flex items-start justify-between gap-gutter-md">
-        <div>
-          <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">15-Minute Intro Call</span>
-          <h3 id="schedule-modal-title" class="font-headline text-headline-md text-light-on-surface mt-1" data-design-text-token="headline-md">Book your consultation</h3>
-        </div>
-        <button id="close-schedule-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface">
-          <span class="material-symbols-outlined text-[20px]">close</span>
-        </button>
-      </div>
-
-      <form id="schedule-form" class="flex flex-col gap-gutter-md">
-        <div class="flex flex-col gap-1">
-          <label for="client-name" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Your name</label>
-          <input id="client-name" type="text" required placeholder="Alex Rivera" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
-        </div>
-        <div class="flex flex-col gap-1">
-          <label for="client-email" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Work email</label>
-          <input id="client-email" type="email" required placeholder="alex@company.com" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
-        </div>
-        <div class="flex flex-col gap-1">
-          <label for="call-slot" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Preferred time</label>
-          <select id="call-slot" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
-            <option>Tomorrow · 10:00 AM PT</option>
-            <option>Tomorrow · 2:30 PM PT</option>
-            <option>Thursday · 11:00 AM PT</option>
-          </select>
-        </div>
-        <button type="submit" class="mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">Confirm Consultation</span>
-        </button>
-      </form>
-
-      <div id="schedule-success" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
-        <p class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">Consultation requested</p>
-        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">We’ve sent a calendar invite to your email for your 15-minute intro call.</p>
-      </div>
-    </div>
-  </div>
-
+  <!-- Technology: Vanilla JavaScript (ES5 DOM API + URLSearchParams for query-param routing, tab switching, slot selection & form submission; no TypeScript or framework build step required) -->
   <script>
     (function () {
-      var modal = document.getElementById('schedule-modal');
-      var closeBtn = document.getElementById('close-schedule-btn');
-      var form = document.getElementById('schedule-form');
-      var successBox = document.getElementById('schedule-success');
+      var tabSchedule = document.getElementById('tab-schedule');
+      var tabCleanup = document.getElementById('tab-cleanup');
+      var panelSchedule = document.getElementById('panel-schedule');
+      var panelCleanup = document.getElementById('panel-cleanup');
+      var successBox = document.getElementById('intake-success');
+      var successTitle = document.getElementById('success-title');
+      var successBody = document.getElementById('success-body');
+      var resetBtn = document.getElementById('reset-intake-btn');
 
-      document.querySelectorAll('[data-open-schedule]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          if (modal) modal.hidden = false;
+      var summaryHeading = document.getElementById('summary-heading');
+      var summarySpecialist = document.getElementById('summary-specialist');
+      var summarySlot = document.getElementById('summary-slot');
+
+      var activeMode = 'schedule';
+
+      function setMode(mode) {
+        activeMode = mode;
+        successBox.hidden = true;
+        if (mode === 'schedule') {
+          tabSchedule.setAttribute('aria-selected', 'true');
+          tabCleanup.setAttribute('aria-selected', 'false');
+          tabSchedule.className = 'inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change';
+          tabCleanup.className = 'inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors duration-state-change';
+          panelSchedule.hidden = false;
+          panelCleanup.hidden = true;
+          summaryHeading.textContent = 'Free 15-Minute Consultation';
+        } else {
+          tabSchedule.setAttribute('aria-selected', 'false');
+          tabCleanup.setAttribute('aria-selected', 'true');
+          tabCleanup.className = 'inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change';
+          tabSchedule.className = 'inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors duration-state-change';
+          panelSchedule.hidden = true;
+          panelCleanup.hidden = false;
+          summaryHeading.textContent = 'File Repair & Cleanup Review';
+        }
+      }
+
+      tabSchedule.addEventListener('click', function () { setMode('schedule'); });
+      tabCleanup.addEventListener('click', function () { setMode('cleanup'); });
+
+      document.querySelectorAll('input[name="specialist"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          if (radio.checked) {
+            summarySpecialist.textContent = radio.value.indexOf('Ms. F.A.') !== -1 ? 'Ms. F.A. (CPA)' : 'Mr. I.A (CMA · CPA)';
+          }
         });
       });
 
-      if (closeBtn && modal) {
-        closeBtn.addEventListener('click', function () {
-          modal.hidden = true;
+      document.querySelectorAll('.slot-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.slot-btn').forEach(function (b) {
+            var isSelected = b === btn;
+            b.setAttribute('aria-pressed', String(isSelected));
+            b.className = isSelected
+              ? 'slot-btn px-3 py-2 rounded-md bg-light-primary text-light-on-primary font-mono text-mono-sm text-center transition-colors duration-state-change'
+              : 'slot-btn px-3 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm text-center hover:border-light-primary transition-colors duration-state-change';
+          });
+          summarySlot.textContent = btn.getAttribute('data-slot');
         });
-      }
+      });
 
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          form.hidden = true;
-          if (successBox) successBox.hidden = false;
-        });
+      panelSchedule.addEventListener('submit', function (e) {
+        e.preventDefault();
+        panelSchedule.hidden = true;
+        successTitle.textContent = 'Consultation confirmed';
+        successBody.textContent = 'We’ve sent a calendar invite for ' + summarySlot.textContent + ' with ' + summarySpecialist.textContent + '.';
+        successBox.hidden = false;
+      });
+
+      panelCleanup.addEventListener('submit', function (e) {
+        e.preventDefault();
+        panelCleanup.hidden = true;
+        successTitle.textContent = 'Cleanup request received';
+        successBody.textContent = 'Our team will review your software and scope details and follow up within one business day.';
+        successBox.hidden = false;
+      });
+
+      resetBtn.addEventListener('click', function () {
+        setMode(activeMode);
+      });
+
+      // Read URL query parameters (?mode=cleanup or ?specialist=ia) when navigated from RizBooksClean.html
+      if (window.URLSearchParams) {
+        var params = new URLSearchParams(window.location.search);
+        var modeParam = params.get('mode');
+        var specialistParam = params.get('specialist');
+
+        if (modeParam === 'cleanup') {
+          setMode('cleanup');
+        }
+
+        if (specialistParam === 'ia') {
+          document.querySelectorAll('input[name="specialist"]').forEach(function (radio) {
+            if (radio.value.indexOf('Mr. I.A') !== -1) {
+              radio.checked = true;
+              summarySpecialist.textContent = 'Mr. I.A (CMA · CPA)';
+            }
+          });
+        }
       }
     })();
   </script>

@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function sendToWeb3Forms(form, msgEl, successText) {
     msgEl.textContent = "Sending...";
     try {
-      const response = await fetch("https://web3forms.com", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: new FormData(form)
       });

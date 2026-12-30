@@ -1,1 +1,412 @@
+/* =====================================================================
+   TECHNOLOGY: CSS3 (Cascading Style Sheets)
+   Controls the visual design of GuguBooks:
+   - CSS Custom Properties (Variables) for the Navy & Emerald palette
+   - CSS Flexbox & Grid for responsive multi-column cards and layouts
+   - Smooth transitions, hover states, and modal dialog overlays
+   ===================================================================== */
+
+/* 1. CSS Variables (Brand Color Palette) */
+:root {
+  --navy-900: #0a192f;
+  --navy-800: #112240;
+  --emerald-600: #059669;
+  --emerald-500: #10b981;
+  --emerald-50: #ecfdf5;
+  --slate-900: #0f172a;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-200: #e2e8f0;
+  --slate-50: #f8fafc;
+  --white: #ffffff;
+}
+
+/* 2. Global Reset & Base Typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--slate-900);
+  background-color: var(--white);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 3. Sticky Navigation Bar (CSS Flexbox) */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 16px;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--navy-900);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--slate-700);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--emerald-600);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* 4. Reusable Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--emerald-600);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: #047857;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--navy-900);
+  border: 1.5px solid var(--slate-200);
+}
+
+.btn-outline:hover {
+  border-color: var(--navy-900);
+  background: var(--slate-50);
+}
+
+.btn-light-outline {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-light-outline:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 5. Hero Banner */
+.hero {
+  background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  color: var(--white);
+  padding: 80px 0 72px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.18;
+  max-width: 800px;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  max-width: 700px;
+  margin-bottom: 30px;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* 6. Content Sections & Headings */
+section {
+  padding: 72px 0;
+}
+
+.section-alt {
+  background: var(--slate-50);
+  border-top: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--emerald-600);
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: var(--navy-900);
+  margin-bottom: 18px;
+}
+
+/* 7. About & Why GuguBooks Two-Column Grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 36px;
+  align-items: start;
+  margin-bottom: 52px;
+}
+
+.about-copy p {
+  color: var(--slate-700);
+  margin-bottom: 16px;
+  font-size: 1.02rem;
+}
+
+.why-card {
+  background: var(--navy-900);
+  color: var(--white);
+  padding: 28px;
+  border-radius: 14px;
+}
+
+.why-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+.why-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.why-list li {
+  padding-left: 20px;
+  position: relative;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+}
+
+.why-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--emerald-500);
+  font-weight: 700;
+}
+
+/* 8. Leadership Team & Services Responsive Grids */
+.team-grid,
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.team-card,
+.service-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+}
+
+.role-tag {
+  display: inline-block;
+  background: var(--emerald-50);
+  color: var(--emerald-600);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.team-card h4,
+.service-card h3 {
+  font-size: 1.14rem;
+  color: var(--navy-900);
+  margin-bottom: 6px;
+}
+
+.credentials {
+  font-size: 0.85rem;
+  color: var(--slate-600);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.team-card p,
+.service-card p {
+  font-size: 0.94rem;
+  color: var(--slate-700);
+}
+
+/* 9. Consultation Box & Forms */
+.cta-box {
+  background: var(--navy-900);
+  color: var(--white);
+  border-radius: 16px;
+  padding: 44px 36px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.cta-box h2 {
+  color: var(--white);
+}
+
+.cta-box p {
+  color: #cbd5e1;
+  margin-bottom: 22px;
+}
+
+.contact-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.quick-form {
+  background: var(--white);
+  color: var(--slate-900);
+  padding: 24px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quick-form h3 {
+  font-size: 1.1rem;
+  color: var(--navy-900);
+}
+
+.quick-form input,
+.quick-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  font-size: 0.94rem;
+}
+
+.form-feedback {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--emerald-600);
+  min-height: 20px;
+}
+
+/* 10. Popup Booking Modal (Controlled by JavaScript) */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 25, 47, 0.72);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--white);
+  border-radius: 14px;
+  max-width: 440px;
+  width: 100%;
+  padding: 28px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: var(--slate-600);
+}
+
+/* 11. Mobile Responsive Breakpoint */
+@media (max-width: 820px) {
+  .nav-links {
+    display: none;
+  }
+  .about-grid,
+  .cta-box {
+    grid-template-columns: 1fr;
+  }
+}
 

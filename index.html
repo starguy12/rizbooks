@@ -1,168 +1,500 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GuguBooks — Bilingual Cross-Border Accounting, Tax & Bookkeeping</title>
-  <meta name="description" content="Bilingual Cross-Border Accounting, Tax & Bookkeeping | US & Canadian GAAP | Virtual Support for All Industries" />
 
   <!-- =====================================================================
-       TECHNOLOGY 1: Tailwind CSS (Utility-First CSS Framework via CDN)
-       Handles responsive layout grids, spacing, colors, and typography.
-  ====================================================================== -->
-  <script src="https://tailwindcss.com"></script>
-
-  <!-- =====================================================================
-       TECHNOLOGY 2: Google Fonts (Inter & Plus Jakarta Sans) & Material Icons
-       Provides clean modern typography and vector UI icons.
-  ====================================================================== -->
+       TECHNOLOGY: Google Fonts & Material Symbols (External Typography/Icons)
+       - Loads 'Inter' for clean financial/corporate readability.
+       - Loads 'Material Symbols Outlined' so icon names render as vectors.
+       ===================================================================== -->
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
   <link href="https://googleapis.com" rel="stylesheet" />
 
   <!-- =====================================================================
-       TECHNOLOGY 3: Custom Embedded CSS
-       Defines brand font families and subtle hover transitions.
-  ====================================================================== -->
+       TECHNOLOGY: CSS3 (Custom Properties, Flexbox, CSS Grid, Responsive Media Queries)
+       - Matches your Navy (#0B1F3A) & Emerald (#10B981) Facebook brand palette.
+       - Uses CSS Grid for responsive 2-column & 3-column layouts on desktop
+         that automatically stack into 1 column on mobile phones.
+       ===================================================================== -->
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
+    :root {
+      --navy-dark: #09182d;
+      --navy-primary: #0f294a;
+      --navy-light: #1a3b66;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --bg-light: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
     }
-    h1, h2, h3, .font-heading {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .material-symbols-outlined {
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* --- Navigation Bar (CSS Flexbox) --- */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--navy-primary);
+      text-decoration: none;
+    }
+
+    .brand .material-symbols-outlined {
+      color: var(--emerald);
+      font-size: 28px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--navy-primary);
+    }
+
+    /* --- Buttons --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* --- Hero Section (Value Proposition Placement) --- */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #ffffff;
+      padding: 84px 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: #cbd5e1;
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-item .material-symbols-outlined {
+      color: var(--emerald);
       font-size: 20px;
-      vertical-align: middle;
     }
-  </style>
-</head>
 
-<body class="bg-slate-50 text-slate-800 antialiased">
+    /* --- Shared Section Styling --- */
+    section {
+      padding: 80px 0;
+    }
 
-  <!-- =====================================================================
-       NAVIGATION BAR (Sticky Header)
-  ====================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-2 text-slate-900 font-heading font-bold text-xl">
-        <span class="material-symbols-outlined text-emerald-700">account_balance</span>
-        <span>GuguBooks</span>
-      </a>
+    .section-label {
+      color: var(--emerald-dark);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-        <a href="#about" class="hover:text-emerald-700 transition">About & Leadership</a>
-        <a href="#services" class="hover:text-emerald-700 transition">Services</a>
-        <a href="#consultation" class="hover:text-emerald-700 transition">Consultation</a>
-      </nav>
+    .section-title {
+      font-size: 2rem;
+      color: var(--navy-dark);
+      margin-bottom: 16px;
+    }
 
-      <!-- Action Buttons (Triggers JavaScript Modal) -->
-      <div class="flex items-center gap-3">
-        <button onclick="openModal('cleanup')" class="hidden sm:inline-flex text-sm font-medium text-slate-700 hover:text-emerald-700 px-3 py-2">
-          Request Cleanup
-        </button>
-        <button onclick="openModal('consultation')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition">
-          Schedule Now
-        </button>
-      </div>
-    </div>
-  </header>
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 44px;
+      font-size: 1.05rem;
+    }
 
-  <!-- =====================================================================
-       HERO SECTION (Core Value Proposition & Cross-Border Positioning)
-  ====================================================================== -->
-  <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white py-20 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <!-- Cross-Border & GAAP Positioning Pill -->
-        <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full">
-          <span class="material-symbols-outlined text-sm">public</span>
-          <span>Bilingual Cross-Border Accounting, Tax &amp; Bookkeeping · US &amp; Canadian GAAP</span>
-        </div>
+    /* --- About & Leadership Section (CSS Grid) --- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
 
-        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-          Virtual accounting &amp; controllership across the US and Canada.
-        </h1>
+    .about-copy p {
+      margin-bottom: 16px;
+      color: var(--text-main);
+      font-size: 1.02rem;
+    }
 
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-          100% remote bookkeeping, cross-border taxation, and controller-level financial reporting for businesses across all industries—backed by 25+ years of multi-industry experience.
-        </p>
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
 
-        <div class="flex flex-wrap gap-4 pt-2">
-          <button onclick="openModal('consultation')" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3.5 rounded-lg shadow-lg transition">
-            <span class="material-symbols-outlined">calendar_today</span>
-            <span>Free 15-Min Consultation</span>
-          </button>
-          <a href="#services" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-lg transition">
-            <span>Explore Services</span>
-          </a>
-        </div>
+    .highlight-card h3 {
+      color: var(--navy-primary);
+      margin-bottom: 16px;
+      font-size: 1.15rem;
+    }
 
-        <!-- Trust Badges -->
-        <div class="pt-4 flex flex-wrap gap-6 text-xs sm:text-sm text-slate-300 border-t border-white/10">
-          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-emerald-400">verified</span> US &amp; Canadian GAAP</span>
-          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-emerald-400">translate</span> Bilingual Support</span>
-          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-emerald-400">cloud_done</span> 100% Virtual · All Industries</span>
-        </div>
-      </div>
+    .highlight-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-      <!-- Right Side Highlight Card -->
-      <div class="lg:col-span-5">
-        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 space-y-5">
-          <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Why GuguBooks</p>
-          <h2 class="text-xl font-bold text-white">Controller-level precision from anywhere.</h2>
-          <ul class="space-y-3 text-sm text-slate-200">
-            <li class="flex items-start gap-2.5">
-              <span class="material-symbols-outlined text-emerald-400 shrink-0">check_circle</span>
-              <span>Seamless virtual support across the United States and Canada</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="material-symbols-outlined text-emerald-400 shrink-0">check_circle</span>
-              <span>US &amp; Canadian tax compliance including GST, PST, and DAS remittances</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="material-symbols-outlined text-emerald-400 shrink-0">check_circle</span>
-              <span>QuickBooks Online workflows, Hyperion reporting, and audit readiness</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+    .highlight-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
 
-  <!-- =====================================================================
-       ABOUT SECTION (Founder Story & Meet Our Leadership Team)
-  ====================================================================== -->
-  <section id="about" class="py-20 px-4 sm:px-6 bg-white border-b border-slate-200">
-    <div class="max-w-6xl mx-auto space-y-16">
-      
-      <!-- Founder Introduction -->
-      <div class="max-w-4xl mx-auto text-center space-y-5">
-        <p class="text-sm font-semibold uppercase tracking-wider text-emerald-700">About GuguBooks</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">
-          Dedicated cross-border financial leadership for growing businesses.
-        </h2>
-        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-          Hi, I’m <strong>Rizwan Aslam</strong> of <strong>GuguBooks</strong>, where we provide seamless, 100% remote and virtual bookkeeping, taxation, and corporate controllership services to clients across the United States and Canada. Serving businesses across all industries and niches, our bilingual team brings over 25 years of multi-industry experience and deep expertise in both <strong>US and Canadian GAAP</strong>.
-        </p>
-        <p class="text-slate-600 text-base leading-relaxed">
-          Alongside senior leaders <strong>Ms. Fauzia Aslam, CPA</strong> (Entity Controller) and <strong>Mr. Imran Aslam, CPA, CMA</strong> (Finance Controller), we support your business through every stage of the accounting cycle—from day-to-day bookkeeping, payroll, and government remittances (GST, PST, DAS) to cross-border personal and corporate tax preparation, Hyperion reporting, budgeting, forecasting, and year-end audit readiness.
-        </p>
-      </div>
+    .highlight-list .material-symbols-outlined {
+      color: var(--emerald);
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
 
-      <!-- Meet Our Leadership Team (3-Column Grid) -->
-      <div class="space-y-8">
-        <div class="text-center">
-          <h3 class="text-2xl font-bold text-slate-900">Meet Our Leadership Team</h3>
-          <p class="text-slate-500 text-sm mt-1">Experienced bilingual specialists guiding your numbers every month</p>
-        </div>
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
 
-        <div class="grid md:grid-cols-3 gap-8">
-          
-          <!-- Leader 1: Rizwan Aslam -->
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between hover:shadow-md transition">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .team-role {
+      display: inline-block;
+      background: #ecfdf5;
+      color: var(--emerald-dark);
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .team-card h4 {
+      font-size: 1.15rem;
+      color: var(--navy-dark);
+      margin-bottom: 4px;
+    }
+
+    .team-cred {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .team-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* --- Services Section (2x2 CSS Grid) --- */
+    .services-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--navy-primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* --- Consultation & Direct Contact Section --- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-box, .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .channel-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--navy-dark);
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .channel-link:hover {
+      background: var(--bg-light);
+      border-color: var(--emerald);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--navy-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+
+      width: 100%;
+padding: 11px 14px;
+border: 1px solid var(--border);
+border-radius: 8px;
+font-family: inherit;
+font-size: 0.95rem;
+}
+.form-status {
+margin-top: 14px;
+padding: 12px;
+border-radius: 8px;
+background: #ecfdf5;
+color: #065f46;
+font-size: 0.9rem;
+display: none;
+}
+/* --- Footer --- */
+footer {
+background: var(--navy-dark);
+color: #94a3b8;
+padding: 36px 0;
+font-size: 0.9rem;
+}
+.footer-wrap {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 16px;
+}
+.footer-links {
+display: flex;
+gap: 20px;
+}
+.footer-links a {
+color: #cbd5e1;
+text-decoration: none;
+}
+.footer-links a:hover {
+color: var(--emerald);
+}
+/* --- Responsive Mobile Breakpoint --- */
+@media (max-width: 860px) {
+.about-grid,
+.team-grid,
+.services-grid,
+.contact-grid {
+grid-template-columns: 1fr;
+}
+nav ul {
+display: none;
+}
+}
+
+
+account_balance
+GuguBooks
+
+• About & Leadership
+• Services
+• Contact
+• Schedule Consultation
+public
+Bilingual Cross-Border Accounting, Tax & Bookkeeping | US & Canadian GAAP | Virtual Support for All Industries
+
+Controller-level precision for businesses across the United States and Canada.
+100% remote bookkeeping, cross-border tax preparation, and corporate controllership backed by 25+ years of multi-industry experience—so you can focus on growing your business with complete confidence.

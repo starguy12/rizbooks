@@ -1,8 +1,8 @@
 /* =====================================================================
    TECHNOLOGY: Vanilla JavaScript (ES6+)
    Adds interactive behavior to the GuguBooks webpage without external libraries:
-   - DOM Selection & Event Listeners to open/close the booking modal
-   - Dynamic modal title switching ("15-Min Consultation" vs. "Cleanup Review")
+   - DOM Selection & Event Listeners to open/close the cleanup modal
+   - Web3Forms API integration to email form submissions directly to your inbox
    - Client-side Form Handling with instant confirmation feedback
    ===================================================================== */
 
@@ -18,18 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const cleanupForm = document.getElementById("cleanupForm");
   const cleanupMsg = document.getElementById("cleanupMsg");
 
-  // 2. Open the popup modal when any "Schedule Now" or "Request Cleanup" button is clicked
+  // 2. Open the popup modal when the "Request Cleanup" button is clicked
   openModalButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const mode = button.getAttribute("data-open-modal");
-
-      // Customize the popup heading based on which button the visitor clicked
-      if (mode === "cleanup") {
-        modalTitle.textContent = "Request a Bookkeeping Cleanup Review";
-      } else {
-        modalTitle.textContent = "Schedule a Free 15-Min Consultation";
-      }
-
+      modalTitle.textContent = "Request a Bookkeeping Cleanup Review";
       modalMsg.textContent = "";
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -59,22 +51,48 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 4. Handle popup booking form submission
+  // 4. Helper function to send form submissions to your email via Web3Forms
+  async function sendToWeb3Forms(form, msgEl, successText) {
+    msgEl.textContent = "Sending...";
+    try {
+      const response = await fetch("https://web3forms.com", {
+        method: "POST",
+        body: new FormData(form)
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        msgEl.textContent = successText;
+        form.reset();
+      } else {
+        msgEl.textContent = "Unable to send. Please email info@gugobooks.com directly.";
+      }
+    } catch (error) {
+      msgEl.textContent = "Network error. Please email info@gugobooks.com directly.";
+    }
+  }
+
+  // 5. Handle popup Cleanup Review form submission
   modalForm.addEventListener("submit", (event) => {
     event.preventDefault(); // Prevents the browser from reloading the page
     const clientName = modalForm.elements["clientName"].value.trim();
-    const preferredDate = modalForm.elements["preferredDate"].value;
 
-    modalMsg.textContent = `Thank you, ${clientName}! Your request for ${preferredDate} has been received. We will confirm via email shortly.`;
-    modalForm.reset();
+    sendToWeb3Forms(
+      modalForm,
+      modalMsg,
+      `Thank you, ${clientName}! Your request has been emailed to our team.`
+    );
   });
 
-  // 5. Handle inline "Request a Cleanup Review" form submission
+  // 6. Handle inline "Request a Cleanup Review" form submission
   cleanupForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const name = cleanupForm.elements["name"].value.trim();
 
-    cleanupMsg.textContent = `Thank you, ${name}! Our team will review your request and follow up within 1 business day.`;
-    cleanupForm.reset();
+    sendToWeb3Forms(
+      cleanupForm,
+      cleanupMsg,
+      `Thank you, ${name}! Our team will review your request and follow up within 1 business day.`
+    );
   });
 });

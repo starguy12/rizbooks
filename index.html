@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GuguBooks — Bilingual Cross-Border Accounting</title>
+  <!-- Links external CSS stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Sticky Top Navigation Bar -->
   <header>
     <div class="container nav-inner">
       <a href="#" class="brand">GuguBooks</a>
@@ -22,18 +24,25 @@
     </div>
   </header>
 
+  <!-- Hero Section with Two-Column Text + Office Photo -->
   <section class="hero">
-    <div class="container">
-      <div class="hero-badge">US &amp; Canadian GAAP · Virtual Support</div>
-      <h1>Virtual accounting &amp; controllership across the US and Canada.</h1>
-      <p>100% remote bookkeeping, cross-border taxation, and controller-level financial reporting backed by 25+ years of multi-industry experience.</p>
-      <div class="hero-cta">
-        <button class="btn btn-primary" data-open-modal="consult">Free 15-Min Consultation</button>
-        <a href="#services" class="btn btn-light-outline">Explore Services</a>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">US &amp; Canadian GAAP · Virtual Support</div>
+        <h1>Virtual accounting &amp; controllership across the US and Canada.</h1>
+        <p>100% remote bookkeeping, cross-border taxation, and controller-level financial reporting backed by 25+ years of multi-industry experience.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" data-open-modal="consult">Free 15-Min Consultation</button>
+          <a href="#services" class="btn btn-light-outline">Explore Services</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="hero-office.png" alt="Rizwan Aslam at GuguBooks virtual accounting workspace" class="hero-photo" />
       </div>
     </div>
   </section>
 
+  <!-- About & Leadership Section -->
   <section id="about" class="section-alt">
     <div class="container">
       <div class="about-grid">
@@ -77,6 +86,7 @@
     </div>
   </section>
 
+  <!-- Services Section -->
   <section id="services">
     <div class="container">
       <div class="eyebrow">Our Services</div>
@@ -102,16 +112,17 @@
     </div>
   </section>
 
+  <!-- Consultation & Direct Contact Section -->
   <section id="consultation" class="section-alt">
     <div class="container">
       <div class="cta-box">
         <div>
           <h2>Ready to streamline your books?</h2>
-          <p>Book a free 15-minute intro call or connect directly via WhatsApp, Facebook, or email.</p>
+          <p>Book a free 15-minute intro call or connect with us directly on Facebook or by email.</p>
           <div class="contact-channels">
             <button class="btn btn-primary" data-open-modal="consult">Book 15-Min Intro Call</button>
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="btn btn-light-outline">Facebook</a>
-            <a href="mailto:info@gugobooks.com" class="btn btn-light-outline">Email Us</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="btn btn-light-outline">https://facebook.com</a>
+            <a href="mailto:info@gugobooks.com" class="btn btn-light-outline">info@gugobooks.com</a>
           </div>
         </div>
         <form id="cleanupForm" class="quick-form">
@@ -130,6 +141,19 @@
     </div>
   </section>
 
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 GuguBooks. Bilingual Cross-Border Accounting &amp; Virtual Controllership.</p>
+      <div class="footer-links">
+        <a href="https://facebook.com" target="_blank" rel="noopener">https://facebook.com</a>
+        <span>&middot;</span>
+        <a href="mailto:info@gugobooks.com">info@gugobooks.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Popup Booking Modal -->
   <div id="bookingModal" class="modal" aria-hidden="true">
     <div class="modal-content">
       <button class="modal-close" id="closeModal">&times;</button>
@@ -144,6 +168,7 @@
     </div>
   </div>
 
+  <!-- Links external JavaScript file -->
   <script src="script.js"></script>
 </body>
 </html>

@@ -314,6 +314,21 @@ h2 {
 }
 
 .team-card p,
+/* Intuit ProAdvisor Certification Badges */
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--slate-200);
+}
+
+.badge-row img {
+  width: 68px;
+  height: auto;
+  display: block;
+}
 .service-card p {
   font-size: 0.94rem;
   color: var(--slate-700);
